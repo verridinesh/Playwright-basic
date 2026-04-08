@@ -7,9 +7,10 @@ class ResultPage{
     }
 
     async getAllProducts(){
+        await this.products.first().waitFor({state:"visible"});
         const titles = await this.products.allTextContents();
         const count = await this.products.count();
-        console.log(await count);
+        console.log(count);
         titles.forEach(title => console.log("Product Name:",title));
         
         const [newPage] = await Promise.all([
