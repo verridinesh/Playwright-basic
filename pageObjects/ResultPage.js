@@ -1,9 +1,10 @@
 const{test,expect} = require('@playwright/test')
+const{IphonePageLocator} = require('../uistore/IphonePageLocator')
 
 class ResultPage{
     constructor(page){
         this.page = page;
-        this.products = page.locator("a.a-link-normal.s-line-clamp-2.puis-line-clamp-3-for-col-4-and-8.s-link-style.a-text-normal");
+        this.products = page.locator(IphonePageLocator.products);
     }
 
     async getAllProducts(){
@@ -22,8 +23,6 @@ class ResultPage{
         const titt = await newPage.title();
         console.log(titt);
         await expect(newPage).toHaveTitle(/iphone/i,{timeout:5000});
-
-
 
     }
 }
