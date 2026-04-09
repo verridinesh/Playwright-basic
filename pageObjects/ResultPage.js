@@ -24,6 +24,7 @@ class ResultPage{
         console.log(titt);
         await expect(newPage).toHaveTitle(/iphone/i,{timeout:5000});
 
+       
     }
 }
 module.exports = {ResultPage};
